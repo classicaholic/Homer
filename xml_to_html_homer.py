@@ -30,7 +30,7 @@ PERSEUS_SITE_URL = "https://www.perseus.tufts.edu/"
 PERSEUS_REPO_BASE = "https://github.com/PerseusDL/canonical-greekLit"
 PERSEUS_COMMIT_SHA = "8eaad8b8140c96ff6dbbb3aa750af81b88e46807"
 PERSEUS_TLG_DIR = "data/tlg0012"
-DEPLOY_URL = "https://classicaholic.synology.me/Homer/"
+DEPLOY_URL = "https://www.alexandreia.info/Homer/"
 THIS_REPO_URL = "https://github.com/classicaholic/Homer/"
 
 # 전통 24권 그리스 문자 (일리아스 대문자 Α–Ω, 오디세이아 소문자 α–ω)
@@ -1424,27 +1424,28 @@ BOOK_HTML_TEMPLATE = r"""<!DOCTYPE html>
     -webkit-font-smoothing: antialiased;
   }
 
-  /* 상단 사이트 헤더 */
+  /* 상단 사이트 헤더 (Plato 개별 문서와 통일된 규격) */
   .site-header-wrap {
     max-width: calc(var(--reader-max) + 40px);
     margin: 0 auto;
-    padding: 1.25rem 1.25rem 0;
+    padding: 0 1.25rem;
     font-family: var(--ui-font);
+    font-size: 16px;
     line-height: 1.5;
     transition: max-width 0.2s ease;
   }
-  .site-header {
-    border-bottom: 2px solid var(--accent);
-    padding-bottom: 1.1rem;
-  }
-  .header-top {
+  .site-header-wrap .header-top {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
     justify-content: space-between;
     gap: 0.75rem 1rem;
+    margin: 0 -1.25rem;
+    padding: 1.25rem 1.25rem 0.9rem;
+    background-color: var(--bg);
+    border-bottom: 1px solid var(--border);
   }
-  .site-header h1 {
+  .site-header-wrap .header-top h1 {
     margin: 0;
     font-family: "Noto Serif", Georgia, "Times New Roman", serif;
     font-size: 1.9rem;
@@ -1452,27 +1453,29 @@ BOOK_HTML_TEMPLATE = r"""<!DOCTYPE html>
     letter-spacing: -0.01em;
     color: var(--text);
   }
-  .site-header h1 a { color: inherit; text-decoration: none; }
-  .site-header h1 a:hover { color: var(--accent); }
-  .site-header .subtitle {
+  .site-header-wrap .header-top h1 a { color: inherit; text-decoration: none; transition: color 0.14s ease; }
+  .site-header-wrap .header-top h1 a:hover { color: var(--accent); }
+  .site-header-wrap .header-top .subtitle {
     margin: 0.25rem 0 0;
     color: var(--muted);
     font-size: 0.94rem;
     font-family: "Noto Serif", "Noto Sans KR", Georgia, serif;
   }
-  .site-header .subtitle a { color: var(--accent); text-decoration: none; }
-  .site-header .subtitle a:hover { text-decoration: underline; }
-  .site-header .subtitle .crumb-sep { margin: 0 0.35rem; color: #968a77; }
-  .site-header .subtitle .crumb-current { color: var(--text); font-weight: 600; }
+  .site-header-wrap .header-top .subtitle a { color: var(--accent); text-decoration: none; }
+  .site-header-wrap .header-top .subtitle a:hover { text-decoration: underline; }
+  .site-header-wrap .header-top .subtitle .crumb-sep { margin: 0 0.35rem; color: #968a77; }
+  .site-header-wrap .header-top .subtitle .crumb-current { color: var(--text); font-weight: 600; }
+  .site-meta-header {
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 1.15rem;
+  }
 
   .sources {
     margin-top: 0.85rem;
-    padding-top: 0.8rem;
-    border-top: 1px solid var(--border);
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
-    font-size: 0.81rem;
+    font-size: 0.82rem;
     color: var(--muted);
   }
   .source-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.45rem; }
@@ -2100,8 +2103,11 @@ BOOK_HTML_TEMPLATE = r"""<!DOCTYPE html>
     .col-inline-label { display: block; }
   }
   @media (max-width: 720px) {
-    .site-header-wrap { padding: 1.05rem 0.95rem 0; }
-    .site-header h1 { font-size: 1.45rem; }
+    .site-header-wrap { padding: 0 0.95rem; }
+    .site-header-wrap .header-top { margin: 0 -0.95rem; padding: 0.52rem 0.95rem; gap: 0.4rem; }
+    .site-header-wrap .header-top h1 { font-size: 1.24rem; line-height: 1.2; }
+    .site-header-wrap .header-top .subtitle { margin-top: 0.08rem; font-size: 0.78rem; }
+    .site-meta-header { padding-bottom: 0.85rem; }
     .toolbar-inner { width: calc(100% - 1.9rem); }
     .trans-seg .trans-btn { padding: 4px 7px; font-size: 11px; }
     .container { width: calc(100% - 1.9rem); margin: 14px auto 44px; padding: 20px 16px; }
@@ -2121,18 +2127,18 @@ BOOK_HTML_TEMPLATE = r"""<!DOCTYPE html>
 </style>
 </head>
 <body class="view-murray">
-  <div class="site-header-wrap">
-    <header class="site-header">
-      <div class="header-top">
-        <div>
-          <h1><a href="index.html">__SITE_TITLE__</a></h1>
-          <p class="subtitle">
-            <a href="index.html">__SITE_SUBTITLE_PREFIX__</a>
-            <span class="crumb-sep">&gt;</span>
-            <span class="crumb-current">__CRUMB_CURRENT__</span>
-          </p>
-        </div>
+  <div class="site-header-wrap" lang="en">
+    <div class="header-top" lang="en">
+      <div>
+        <h1><a href="index.html">__SITE_TITLE__</a></h1>
+        <p class="subtitle">
+          <a href="index.html">__SITE_SUBTITLE_PREFIX__</a>
+          <span class="crumb-sep">&gt;</span>
+          <span class="crumb-current">__CRUMB_CURRENT__</span>
+        </p>
       </div>
+    </div>
+    <header class="site-meta-header" lang="en">
       <div class="sources">
         <div class="source-row">
           <span class="source-label">Credit</span>
@@ -2289,11 +2295,11 @@ __BODY__
   <footer class="doc-footer">
     <div class="footer-left">
       <span><b>Related Sites :</b></span>
-      <a href="https://classicaholic.synology.me/" target="_blank" rel="noopener noreferrer">ALEXANDREIA</a>
+      <a href="https://www.alexandreia.info/" target="_blank" rel="noopener noreferrer">ALEXANDREIA</a>
       <span>·</span>
-      <a href="https://classicaholic.synology.me/Plato/" target="_blank" rel="noopener noreferrer">Plato’s Dialogues</a>
+      <a href="https://www.alexandreia.info/Plato/" target="_blank" rel="noopener noreferrer">Plato’s Dialogues</a>
       <span>·</span>
-      <a href="https://classicaholic.synology.me/Lexicon/" target="_blank" rel="noopener noreferrer">Ancient Greek Lexicon</a>
+      <a href="https://www.alexandreia.info/Lexicon/" target="_blank" rel="noopener noreferrer">Ancient Greek Lexicon</a>
     </div>
     <div class="footer-links">
       <span>ALEXANDREIA Press</span>
